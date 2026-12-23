@@ -58,7 +58,7 @@ section{position:relative;max-width:640px;margin:auto;padding:64px 22px;text-ali
     radial-gradient(circle at 18% 82%, rgba(248,150,186,.15), transparent 55%),
     linear-gradient(180deg,#fcf5ed 0%,#f5e8da 100%);
   color:#4A3B32;
-  padding:46px 28px;
+  padding:54px 30px;
   margin-top:24px;
   border-radius:4px;
   box-shadow:0 24px 60px rgba(60,10,15,.18);
@@ -87,8 +87,8 @@ section{position:relative;max-width:640px;margin:auto;padding:64px 22px;text-ali
   position:relative;
   z-index:2;
   text-align:center;
-  margin-bottom:18px;
-  padding-bottom:10px;
+  margin-bottom:24px;
+  padding-bottom:14px;
   border-bottom:1px solid rgba(197,160,89,.45);
 }
 .letter-title .script-en{
@@ -104,7 +104,8 @@ section{position:relative;max-width:640px;margin:auto;padding:64px 22px;text-ali
   font-size:1.45rem;
   color:#9a773a;
 }
-.letter p{font:1.3rem/2.2 Amiri,serif;margin:12px 0;position:relative;z-index:2;min-height:2.1em}
+.letter p{font:1.3rem/2.35 Amiri,serif;margin:20px 0;position:relative;z-index:2;min-height:2.2em}
+.letter p + p{padding-top:4px;border-top:1px dashed rgba(197,160,89,.18)}
 .letter .en{font-size:1.42rem;font-style:italic;color:#b8892c;font-weight:600}
 .caret::after{content:"|";display:inline-block;margin-inline-start:3px;color:#8d1b28;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -152,9 +153,9 @@ section{position:relative;max-width:640px;margin:auto;padding:64px 22px;text-ali
 }
 .envelope.open .letter{
   opacity:1;
-  max-height:920px;
+  max-height:1400px;
   transform:translateY(-26px) scaleY(1) skewX(0deg);
-  padding-bottom:56px;
+  padding-bottom:68px;
   animation:unfoldPaper 1.35s cubic-bezier(.22,1.15,.36,1) .35s both;
 }
 @keyframes unfoldPaper{
@@ -384,10 +385,13 @@ dialog::backdrop{background:rgba(25,2,5,.86);backdrop-filter:blur(4px)}
           <span class="script-en">To My Bestfriend Ayten</span>
           <span class="script-ar">🤍كل سنه وانتي زي مانتي</span>
         </header>
-        <p data-type="كل سنه وانتي زي مانتي بهدوئك باحترامك بشخصيتك بجمالك بكل حاجه حلوه فيكي كل سنه وانتي علي راحتك ومن غير اي ازعاج وبكتبلك ده عشان حبيت اقولك بس قد ايه انتي مميزه عندي بجد مش كلام مني فاكراني بقولو لاي حد انتي بجد عندي غيرهم كلهم وليكي مكانتك الخاصه "></p>
-        <p data-type="">وحبيت اقولك بس قد ايه انتي مميزه عندي بجد مش كلام مني فاكراني بقولو لاي حد انتي بجد عندي غيرهم كلهم وليكي مكانتك الخاصه يارب تكون سنه جديده بحلاوتها وهدوئها ومتشفيش فيها اي حاجه تقفلك ولا تدايقك وتدوم محبه الناس ليكي</p>
-        <p data-type=".">كل سنة وإنتي طيبة،  وكل سنه وانتي معانا</p>
-        <p data-type="ووجودك في حياتنا حقيقي هديه"></p>
+        <p data-type="كل سنه وانتي زي مانتي بهدوئك باحترامك بشخصيتك بجمالك بكل حاجه حلوه فيكي."></p>
+        <p data-type="كل سنه وانتي علي راحتك ومن غير اي ازعاج، وبكتبلك ده عشان حبيت اقولك بس قد ايه انتي مميزه عندي بجد."></p>
+        <p data-type="مش كلام مني فاكراني بقولو لاي حد؛ انتي بجد عندي غيرهم كلهم وليكي مكانتك الخاصه."></p>
+        <p data-type="يارب تكون سنه جديده بحلاوتها وهدوئها، ومتشفيش فيها اي حاجه تقفلك ولا تدايقك، وتدوم محبه الناس ليكي."></p>
+        <p data-type="كل سنة وإنتي طيبة، وكل سنه وانتي معانا."></p>
+        <p data-type="بتمنّالك سنة هادية على قلبك، مليانة أخبار حلوة، وأحلام بتتحقق واحد ورا التاني."></p>
+        <p data-type="وجودك في حياتنا هدية، والنهاردة دورنا نفرّحك."></p>
         <p class="en" data-type="May your year bloom beautifully."></p>
         <p data-type="عيد ميلادك: ٥ يناير ٢٠٢٧ 🤍"></p>
       </article>
@@ -672,7 +676,7 @@ $("#open").onclick = () => {
 let envelopeOpened = false;
 const lines = [...document.querySelectorAll("#letter-paper p[data-type]")];
 
-async function typeLine(el, text, speed = 42) {
+async function typeLine(el, text, speed = 35) {
   el.textContent = "";
   el.classList.add("caret");
   for (let i = 0; i < text.length; i++) {
@@ -685,120 +689,99 @@ async function typeLine(el, text, speed = 42) {
 async function openEnvelope() {
   if (envelopeOpened) return;
   envelopeOpened = true;
-  stopAuto();
   $("#envelope").classList.add("open");
-  $("#env-hint").textContent = "جاري فرد الورقة وكتابة الرسالة…";
+  $("#env-hint").textContent = "تم فتح الجواب";
   const r = $("#seal-btn").getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height / 2, 18, 24);
-
-  await new Promise(r => setTimeout(r, calm ? 0 : 1250));
-  $("#env-hint").textContent = "";
+  burst(r.left + r.width / 2, r.top + r.height / 2, 24, 28);
   for (const el of lines) {
-    const text = el.dataset.type || "";
-    if (calm) { el.textContent = text; continue; }
-    await typeLine(el, text, el.classList.contains("en") ? 55 : 38);
-    await new Promise(r => setTimeout(r, 240));
+    await typeLine(el, el.dataset.type, calm ? 0 : 32);
   }
 }
 $("#seal-btn").onclick = openEnvelope;
 
+/* ---------- العداد ---------- */
 function tick() {
-  const left = Math.max(0, TARGET - Date.now());
-  const sec = Math.floor(left / 1000);
-  const v = { d: sec / 86400, h: sec % 86400 / 3600, m: sec % 3600 / 60, s: sec % 60 };
-  for (const k in v) $("#" + k).textContent = String(Math.floor(v[k])).padStart(2, "0");
-  if (!left) { $("#count-title").textContent = "النهاردة يومك يا أيتن 🎉"; $("#count").hidden = true; }
+  const diff = Math.max(0, TARGET - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff / 3600000) % 24;
+  const m = Math.floor(diff / 60000) % 60;
+  const s = Math.floor(diff / 1000) % 60;
+  $("#d").textContent = String(d).padStart(2, "0");
+  $("#h").textContent = String(h).padStart(2, "0");
+  $("#m").textContent = String(m).padStart(2, "0");
+  $("#s").textContent = String(s).padStart(2, "0");
 }
 tick();
 setInterval(tick, 1000);
 
-const placeholder = i => "data:image/svg+xml," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f3ded8"/>${rose(200,220,75)}<text x="200" y="370" font-size="30" font-family="serif" fill="#6e1420" text-anchor="middle">Memory ${i + 1}</text></svg>`
-);
+/* ---------- ظهور الأقسام ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+}, { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-const lb = $("#lightbox");
-let current = 0;
+/* ---------- المعرض واللايت بوكس ---------- */
+const gallery = $("#gallery"), dots = $("#dots"), lb = $("#lightbox");
+const validMemories = MEMORIES.filter(m => m.src);
+let idx = 0, slideTimer;
 
-function show(i) {
-  const n = MEMORIES.length, half = Math.floor(n / 2);
-  current = (i + n) % n;
-  [...$("#gallery").children].forEach((el, j) => {
-    const d = (j - current + n + half) % n - half;
-    const a = Math.abs(d);
-    el.style.transform = `translateX(${-d * 106}%) rotate(${d ? -d * 3 : 1}deg) scale(${a ? .88 : 1})`;
-    el.style.opacity = a > 1 ? 0 : 1;
-    el.style.filter = a ? "brightness(.72)" : "none";
-    el.style.zIndex = n - a;
-    el.style.pointerEvents = a > 1 ? "none" : "auto";
-    el.tabIndex = a ? -1 : 0;
+function renderGallery() {
+  gallery.innerHTML = "";
+  dots.innerHTML = "";
+  if (!validMemories.length) {
+    gallery.innerHTML = `<p style="opacity:.65">أضف روابط الصور في MEMORIES</p>`;
+    return;
+  }
+  validMemories.forEach((m, i) => {
+    const btn = document.createElement("button");
+    btn.className = "photo";
+    btn.type = "button";
+    btn.innerHTML = `<img src="${m.src}" alt="${m.caption || ""}"><small>${m.caption || ""}</small>`;
+    btn.onclick = () => openLb(i);
+    gallery.append(btn);
+
+    const dot = document.createElement("i");
+    dots.append(dot);
   });
-  [...$("#dots").children].forEach((x, j) => x.classList.toggle("on", j === current));
-  const thumb = $("#gallery").children[current].firstChild;
-  $("#lb-img").src = thumb.src;
-  $("#lb-img").alt = $("#lb-cap").textContent = MEMORIES[current].caption;
+  updateGallery();
 }
 
-MEMORIES.forEach(() => $("#dots").append(document.createElement("i")));
-MEMORIES.forEach((m, i) => {
-  const b = document.createElement("button");
-  const img = new Image();
-  const cap = document.createElement("small");
-  b.className = "photo";
-  img.alt = cap.textContent = m.caption;
-  img.onerror = () => { img.onerror = null; img.src = placeholder(i); };
-  img.src = m.src || placeholder(i);
-  b.append(img, cap);
-  b.onclick = () => { if (dragged) return; if (i !== current) return show(i); show(i); lb.showModal(); };
-  $("#gallery").append(b);
-});
-
-let downX = null, dragged = false;
-const gal = $("#gallery");
-gal.addEventListener("pointerdown", e => { downX = e.clientX; dragged = false; });
-addEventListener("pointerup", e => {
-  if (downX === null) return;
-  const dx = e.clientX - downX; downX = null;
-  if (Math.abs(dx) > 40) { dragged = true; show(current + (dx > 0 ? 1 : -1)); }
-});
-addEventListener("pointercancel", () => downX = null);
-
-$("#gal-next").onclick = () => show(current + 1);
-$("#gal-prev").onclick = () => show(current - 1);
-show(0);
-
-let slideT, seen = false;
-const play = () => {
-  clearInterval(slideT);
-  if (seen) slideT = setInterval(() => { if (!lb.open && !document.hidden) show(current + 1); }, SLIDE_TIME);
-};
-
-$("#next").onclick = () => { show(current + 1); play(); };
-$("#prev").onclick = () => { show(current - 1); play(); };
-addEventListener("keydown", e => {
-  if (!lb.open) return;
-  if (e.key === "ArrowLeft") { show(current + 1); play(); }
-  if (e.key === "ArrowRight") { show(current - 1); play(); }
-});
-
-let startX = 0;
-lb.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
-lb.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - startX;
-  if (Math.abs(dx) > 45) { show(current + (dx > 0 ? 1 : -1)); play(); }
-}, { passive: true });
-
-document.querySelectorAll("dialog .close").forEach(btn => { btn.onclick = () => btn.closest("dialog").close(); });
-
-const io = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("in");
-    if (entry.target.id === "memories") { seen = true; play(); }
-    io.unobserve(entry.target);
+function updateGallery() {
+  if (!validMemories.length) return;
+  [...gallery.children].forEach((card, i) => {
+    const offset = i - idx;
+    const abs = Math.abs(offset);
+    card.style.zIndex = validMemories.length - abs;
+    card.style.opacity = abs > 2 ? 0 : 1 - abs * .22;
+    card.style.transform = `translateX(${offset * 46}%) rotate(${offset * 5}deg) scale(${1 - abs * .08})`;
   });
-}, { threshold: 0.15 });
+  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === idx));
+}
 
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+function stepGallery(dir) {
+  if (!validMemories.length) return;
+  idx = (idx + dir + validMemories.length) % validMemories.length;
+  updateGallery();
+}
+$("#gal-next").onclick = () => stepGallery(1);
+$("#gal-prev").onclick = () => stepGallery(-1);
+
+function openLb(i) {
+  idx = i;
+  const m = validMemories[idx];
+  $("#lb-img").src = m.src;
+  $("#lb-cap").textContent = m.caption || "";
+  lb.showModal();
+}
+$("#next").onclick = () => { stepGallery(1); openLb(idx); };
+$("#prev").onclick = () => { stepGallery(-1); openLb(idx); };
+lb.querySelector(".close").onclick = () => lb.close();
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+
+renderGallery();
+if (validMemories.length > 1 && !calm) {
+  slideTimer = setInterval(() => stepGallery(1), SLIDE_TIME);
+}
 </script>
 </body>
 </html>
